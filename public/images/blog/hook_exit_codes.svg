@@ -1,0 +1,54 @@
+<svg width="100%" viewBox="0 0 680 310" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Only exit code 2 blocks the call</title>
+<desc>Claude proposes a command and the PreToolUse hook runs. Exit 2 blocks the call and Claude gets the reason. Exit 0 sends it on to the permission rules. A hook that exits with another code, crashes, times out or is missing also sends it on, unless onFailure is set to block.</desc>
+<style>
+text{font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+.t{font-size:14px;font-weight:600}
+.s,.leg{font-size:12.5px;fill:#C3C9D3}
+.gray-r{fill:#232833;stroke:#5A6374;stroke-width:1}
+.teal-r{fill:#10302A;stroke:#34B38A;stroke-width:1}
+.amber-r{fill:#3A2A10;stroke:#D9A14A;stroke-width:1}
+.gray-t{fill:#E1E4EA}.teal-t{fill:#8FE3C4}.amber-t{fill:#F2C879}
+.e-gray{stroke:#8B93A1;stroke-width:1.25;fill:none}
+.e-amber{stroke:#D9A14A;stroke-width:1.25;fill:none}
+.e-teal{stroke:#34B38A;stroke-width:1.25;fill:none}
+</style>
+<defs>
+<marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8B93A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D9A14A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#34B38A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect class="amber-r" x="8" y="10" width="12" height="12" rx="2"/><text class="leg" x="26" y="20.5">call blocked</text>
+<rect class="teal-r" x="148" y="10" width="12" height="12" rx="2"/><text class="leg" x="166" y="20.5">call carries on</text>
+<rect class="gray-r" x="8" y="134" width="130" height="64" rx="8"/>
+<text class="t gray-t" x="73" y="153" text-anchor="middle">Claude</text>
+<text class="s" x="73" y="172" text-anchor="middle">wants to edit</text>
+<text class="s" x="73" y="189" text-anchor="middle">a file</text>
+<rect class="gray-r" x="176" y="134" width="118" height="64" rx="8"/>
+<text class="t gray-t" x="235" y="162" text-anchor="middle">Your hook</text>
+<text class="s" x="235" y="181" text-anchor="middle">PreToolUse</text>
+<rect class="amber-r" x="336" y="44" width="160" height="64" rx="8"/>
+<text class="t amber-t" x="416" y="72" text-anchor="middle">Exit 2</text>
+<text class="s" x="416" y="91" text-anchor="middle">a deliberate no</text>
+<rect class="teal-r" x="336" y="134" width="160" height="64" rx="8"/>
+<text class="t teal-t" x="416" y="162" text-anchor="middle">Exit 0</text>
+<text class="s" x="416" y="181" text-anchor="middle">no objection</text>
+<rect class="teal-r" x="336" y="224" width="160" height="76" rx="8"/>
+<text class="t teal-t" x="416" y="249" text-anchor="middle">Anything else</text>
+<text class="s" x="416" y="268" text-anchor="middle">exit 1, crash, timeout,</text>
+<text class="s" x="416" y="285" text-anchor="middle">missing script</text>
+<rect class="amber-r" x="536" y="44" width="136" height="64" rx="8"/>
+<text class="t amber-t" x="604" y="72" text-anchor="middle">Blocked</text>
+<text class="s" x="604" y="91" text-anchor="middle">Claude is told why</text>
+<rect class="teal-r" x="536" y="134" width="136" height="64" rx="8"/>
+<text class="t teal-t" x="604" y="162" text-anchor="middle">Permission rules</text>
+<text class="s" x="604" y="181" text-anchor="middle">then it can run</text>
+<path class="e-gray" d="M138 166H173" marker-end="url(#mg)"/>
+<path class="e-amber" d="M294 166H315V76H333" marker-end="url(#ma)"/>
+<path class="e-teal" d="M294 166H333" marker-end="url(#mt)"/>
+<path class="e-teal" d="M294 166H315V262H333" marker-end="url(#mt)"/>
+<path class="e-amber" d="M496 76H533" marker-end="url(#ma)"/>
+<path class="e-teal" d="M496 166H533" marker-end="url(#mt)"/>
+<path class="e-teal" d="M496 262H604V201" marker-end="url(#mt)"/>
+<text class="s" x="512" y="284">unless onFailure is "block"</text>
+</svg>
