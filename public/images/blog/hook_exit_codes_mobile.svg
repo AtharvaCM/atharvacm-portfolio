@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 344 502" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Only exit code 2 blocks the call</title>
-<desc>Claude proposes a command and the PreToolUse hook runs. Exit 2 blocks the call and Claude gets the reason. Exit 0 sends it on to the permission rules. A hook that exits with another code, crashes, times out or is missing also sends it on, unless onFailure is set to block.</desc>
+<title>Exit 1 does not block the call</title>
+<desc>Claude proposes a command and the PreToolUse hook runs. Exit 2 blocks the call and Claude gets the reason. Exit 0 sends it on to the permission rules. A hook that exits 1 or another code, crashes, times out or is missing also sends it on, unless onFailure is set to block.</desc>
 <style>
 text{font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
 .t{font-size:15px;font-weight:600}
