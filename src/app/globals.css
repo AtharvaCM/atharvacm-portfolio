@@ -469,7 +469,7 @@ a {
     font-size: 0.64rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: hsl(var(--text) / 0.54);
+    color: hsl(var(--text) / 0.7);
     transition:
       color 150ms ease,
       border-color 150ms ease,
