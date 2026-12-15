@@ -1,0 +1,48 @@
+<svg width="100%" viewBox="0 0 344 502" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Exit 1 does not block the call</title>
+<desc>Claude proposes a command and the PreToolUse hook runs. Exit 2 blocks the call and Claude gets the reason. Exit 0 sends it on to the permission rules. A hook that exits 1 or another code, crashes, times out or is missing also sends it on, unless onFailure is set to block.</desc>
+<style>
+text{font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+.t{font-size:15px;font-weight:600}
+.s,.leg{font-size:13.5px;fill:#C3C9D3}
+.gray-r{fill:#232833;stroke:#5A6374;stroke-width:1}
+.teal-r{fill:#10302A;stroke:#34B38A;stroke-width:1}
+.amber-r{fill:#3A2A10;stroke:#D9A14A;stroke-width:1}
+.gray-t{fill:#E1E4EA}.teal-t{fill:#8FE3C4}.amber-t{fill:#F2C879}
+.e-gray{stroke:#8B93A1;stroke-width:1.25;fill:none}
+.e-amber{stroke:#D9A14A;stroke-width:1.25;fill:none}
+.e-teal{stroke:#34B38A;stroke-width:1.25;fill:none}
+</style>
+<defs>
+<marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8B93A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D9A14A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#34B38A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect class="amber-r" x="8" y="8" width="12" height="12" rx="2"/><text class="leg" x="26" y="18.5">call blocked</text>
+<rect class="teal-r" x="150" y="8" width="12" height="12" rx="2"/><text class="leg" x="168" y="18.5">call carries on</text>
+<rect class="gray-r" x="72" y="36" width="200" height="50" rx="8"/>
+<text class="t gray-t" x="172" y="57" text-anchor="middle">Claude</text>
+<text class="s" x="172" y="76" text-anchor="middle">wants to edit a file</text>
+<path class="e-gray" d="M172 86V109" marker-end="url(#mg)"/>
+<rect class="gray-r" x="72" y="112" width="200" height="50" rx="8"/>
+<text class="t gray-t" x="172" y="133" text-anchor="middle">Your hook</text>
+<text class="s" x="172" y="152" text-anchor="middle">PreToolUse</text>
+<path class="e-gray" d="M72 137H14V410"/>
+<rect class="amber-r" x="44" y="184" width="292" height="76" rx="8"/>
+<text class="t amber-t" x="190" y="209" text-anchor="middle">Exit 2: blocked</text>
+<text class="s" x="190" y="228" text-anchor="middle">a deliberate no,</text>
+<text class="s" x="190" y="245" text-anchor="middle">Claude gets the reason</text>
+<path class="e-amber" d="M14 222H41" marker-end="url(#ma)"/>
+<rect class="teal-r" x="44" y="278" width="292" height="76" rx="8"/>
+<text class="t teal-t" x="190" y="303" text-anchor="middle">Exit 0: carries on</text>
+<text class="s" x="190" y="322" text-anchor="middle">no objection,</text>
+<text class="s" x="190" y="339" text-anchor="middle">permission rules are next</text>
+<path class="e-teal" d="M14 316H41" marker-end="url(#mt)"/>
+<rect class="teal-r" x="44" y="372" width="292" height="76" rx="8"/>
+<text class="t teal-t" x="190" y="397" text-anchor="middle">Anything else: carries on</text>
+<text class="s" x="190" y="416" text-anchor="middle">exit 1, crash, timeout or missing</text>
+<text class="s" x="190" y="433" text-anchor="middle">script, then permission rules</text>
+<path class="e-teal" d="M14 410H41" marker-end="url(#mt)"/>
+<text class="s" x="190" y="472" text-anchor="middle">Set onFailure to "block" and that</text>
+<text class="s" x="190" y="490" text-anchor="middle">last one is blocked too.</text>
+</svg>
