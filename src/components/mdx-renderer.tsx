@@ -4,12 +4,20 @@ import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import githubDarkDimmed from "shiki/themes/github-dark-dimmed.mjs";
 import type { ReactNode } from "react";
 
 import { CodeBlock } from "@/components/code-block";
 
 type Props = {
   source: string;
+};
+
+// The theme's comment grey is about 4.3:1 on our code background. This lighter step of the
+// same hue clears WCAG AA (4.5:1), highlighted lines included, and stays dimmer than code.
+const codeTheme = {
+  ...githubDarkDimmed,
+  colorReplacements: { "#768390": "#8694a1" },
 };
 
 const mdxComponents = {
@@ -56,7 +64,7 @@ export async function MdxRenderer({ source }: Props) {
             [
               rehypePrettyCode,
               {
-                theme: "github-dark-dimmed",
+                theme: codeTheme,
                 keepBackground: false,
                 defaultLang: "txt",
               },
