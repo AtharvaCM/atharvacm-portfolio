@@ -32,6 +32,8 @@ You can add a line to `CLAUDE.md`, the file of standing instructions Claude Code
 
 That is what a hook is for: a command of yours that Claude Code runs at a fixed point, such as just before a tool call. The model does not decide whether it runs, and it cannot argue with the answer. It can still try another door, which comes up near the end.
 
+Hooks change quickly. I wrote this on Claude Code 2.1.301, and the [hooks reference](https://code.claude.com/docs/en/hooks) lists every event and field.
+
 ## Writing one
 
 A hook has two parts: a script, and an entry in a settings file that says when to run it.
@@ -107,7 +109,7 @@ Exit 1 reports an error and lets the call through. So does a crash, a timeout or
 
 `"onFailure": "block"` reverses that: if the hook fails, the call is blocked. It needs Claude Code 2.1.295 or later, so the script does not lean on it. When `jq` is missing or the input will not parse, the script exits 2 itself, which blocks on every version. Without that check, it would get an empty path, which is not a file, and wave every edit through. `onFailure` stays in the settings for the failures the script cannot catch: a timeout, or a script that is not there.
 
-Exit 2 is not the only way to say no, either. A hook can exit 0 and print a JSON decision, such as `"permissionDecision": "deny"`, which also lets it ask you instead of refusing outright. For a plain yes or no, exit 2 is shorter.
+Exit 2 is not the only way to say no, either. A hook can exit 0 and print a JSON decision: `deny` to refuse, or `ask` to leave it to you. For a plain yes or no, exit 2 is shorter.
 
 ## The hook that hid a file
 
@@ -125,15 +127,15 @@ The fix is a guard in front of the rewrite. Matching hooks run in parallel, so o
 input=$(cat)
 cmd=$(jq -r '.tool_input.command // ""' <<<"$input") || exit 0
 
-# find as a command, at the start or after ; & | or (
-if grep -Eq '(^|[;&|(])[[:space:]]*find([[:space:]]|$)' <<<"$cmd"; then
+# find as a word, wherever it appears in the command
+if grep -Eq '(^|[^[:alnum:]_.-])find([[:space:]]|$)' <<<"$cmd"; then
   exit 0  # no rewrite: the real find runs
 fi
 
 exec ~/.claude/hooks/rewrite.sh <<<"$input"
 ```
 
-Matching `find` only as a command matters. A plain search for the word would also catch `./find-orphans.sh` and `grep find README.md`. Here a failure exits 0 on purpose: the worst case is a command that runs without the rewrite, which costs tokens and nothing else.
+The pattern over-matches on purpose. `find` does not only appear at the start of a command: it also turns up as `ls | xargs find`, `sudo find .` and `/usr/bin/find .`, so the guard looks for the word anywhere. That means `grep find README.md` skips the rewrite too, which costs a few tokens. Missing a real `find` costs a silent wrong answer, the bug I was trying to fix. If `jq` fails, exiting 0 is safe here for the same reason: the command runs as written.
 
 Rewriting has two more catches:
 
@@ -165,5 +167,3 @@ There are more than thirty events. These are the ones I would learn first:
 Most of my `CLAUDE.md` is still plain instructions, and should be. Tone, naming and how to structure a change all need judgement, which is what the model is for.
 
 A rule becomes a hook when it has a yes or no answer and I would be annoyed to find it broken even once. Then I break it on purpose and watch it get blocked, because until I have seen that, I do not know whether I have a guard or a typo.
-
-Hooks change quickly. This post was checked against Claude Code 2.1.301, and the hooks reference at `code.claude.com/docs/en/hooks` lists every event and field.
